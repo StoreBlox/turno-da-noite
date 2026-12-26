@@ -1,0 +1,25 @@
+name: Gerar instalador Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    paths: ['pc/**', '.github/workflows/build-windows.yml']
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Preparar Three.js local
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js' -OutFile 'pc/three.min.js'
+          (Get-Content 'pc/index.html' -Raw).Replace('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'three.min.js') | Set-Content 'pc/index.html' -NoNewline
+          (Get-Content 'pc/package.json' -Raw).Replace('"index.html", "package.json"', '"index.html", "three.min.js", "package.json"') | Set-Content 'pc/package.json' -NoNewline
+      - name: Instalar dependências e gerar EXE
+        working-directory: pc
+        run: npm install; npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Turno-da-Noite-EXE
+          path: pc/dist/*.exe

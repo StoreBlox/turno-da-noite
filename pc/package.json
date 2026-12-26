@@ -1,0 +1,16 @@
+{
+  "name": "turno-da-noite",
+  "version": "1.0.0",
+  "description": "Turno da Noite - jogo de terror",
+  "main": "main.cjs",
+  "author": "Turno da Noite",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis" },
+  "devDependencies": { "electron": "^33.2.1", "electron-builder": "^25.1.8" },
+  "build": {
+    "appId": "com.turnodanoite.game",
+    "productName": "Turno da Noite",
+    "files": ["main.cjs", "index.html", "package.json"],
+    "win": { "target": ["nsis"], "artifactName": "Turno-da-Noite-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
